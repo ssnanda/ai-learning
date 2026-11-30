@@ -1,0 +1,22 @@
+name: Milestone 001 verification
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustc --version && cargo --version
+      - run: |
+          for script in bin/*.sh; do
+            bash -n "$script"
+            test -x "$script"
+          done
+      - run: ./bin/build.sh --release
+      - run: ./bin/test.sh
+      - run: ./bin/train.sh
+      - run: |
+          test "$(./bin/run.sh 7)" = "14" || python3 -c 'import subprocess; assert abs(float(subprocess.check_output(["./bin/run.sh","7"]))-14)<1e-9'
+          cargo run --release -- benchmark

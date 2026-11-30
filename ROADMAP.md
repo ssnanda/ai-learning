@@ -54,3 +54,7 @@ All milestones pending until verified. Rust, standard library initially; local C
 - User: install Rust/Cargo and clone repository.
 - ChatGPT: implement milestone 001, test, document and record benchmarks.
 - Completion: verify parameter count, training, save/load, unseen inputs, size and performance.
+
+## Milestone 001 implementation
+- Implemented: single f64 weight, MSE, gradient descent, binary persistence, unseen-input tests and benchmark command.
+- Verification pending: GitHub Actions Linux/macOS results and measured timings. Do not mark complete until verified.
