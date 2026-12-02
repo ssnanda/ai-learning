@@ -1,9 +1,9 @@
 # AI Learning Roadmap
 
-All milestones pending until verified. Rust, standard library initially; local CPU. Parameter budgets are experimental, not capability guarantees.
+Milestones are marked complete once verified. Rust, standard library initially; local CPU. Parameter budgets are experimental, not capability guarantees.
 
 ## Stage 1 — Foundations
-- [ ] 001 — 1 parameter: single weight, gradient descent, save/load, unseen inputs.
+- [x] 001 — 1 parameter: single weight, gradient descent, save/load, unseen inputs.
 - [ ] 002 — 2 parameters: weight and bias.
 - [ ] 003 — 3 parameters: multiple inputs.
 - [ ] 004 — 4–10: neurons and activation.
@@ -51,10 +51,15 @@ All milestones pending until verified. Rust, standard library initially; local C
 - [ ] 036 — Evaluate further scaling.
 
 ## Next actions
-- User: install Rust/Cargo and clone repository.
-- ChatGPT: implement milestone 001, test, document and record benchmarks.
-- Completion: verify parameter count, training, save/load, unseen inputs, size and performance.
+- Review Milestone 001 and how gradient descent learns the single weight before starting Milestone 002.
 
-## Milestone 001 implementation
-- Implemented: single f64 weight, MSE, gradient descent, binary persistence, unseen-input tests and benchmark command.
-- Verification pending: GitHub Actions Linux/macOS results and measured timings. Do not mark complete until verified.
+## Milestone 001 verification
+- [GitHub Actions verification](https://github.com/ssnanda/ai-learning/actions/runs/46335458867) passed on Ubuntu and macOS for commit `57edb0c`. Both runners checked that the shell scripts were executable and valid, built in release mode, passed the tests, trained and reloaded the model, and verified that unseen input `7` predicted `14`.
+- The model has one trainable `f64` weight. Gradient descent learned a weight of `2`, mean squared error dropped from `10` to `0`, and the saved model was 8 bytes.
+
+| GitHub-hosted runner | Training (100 gradient steps) | 1 million predictions |
+| --- | ---: | ---: |
+| Ubuntu | 1.112 µs | 941.956 µs |
+| macOS | 1.209 µs | 1.023625 ms |
+
+These are single-run release-mode measurements, not cross-platform performance comparisons.
