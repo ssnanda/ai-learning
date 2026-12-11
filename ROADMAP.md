@@ -63,3 +63,8 @@ Milestones are marked complete once verified. Rust, standard library initially; 
 | macOS | 1.209 µs | 1.023625 ms |
 
 These are single-run release-mode measurements, not cross-platform performance comparisons.
+
+## Milestone 001 learning extension (0.1.1)
+- Interactive offline lab: `learn/001.html`.
+- Rust trace command and first-gradient-step test added.
+- Original implementation verification retained; new revision and browser interaction verification pending. Learner review pending; do not start 002.
