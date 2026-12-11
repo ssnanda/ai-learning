@@ -5,3 +5,6 @@ Run `./bin/build.sh`, `./bin/test.sh`, `./bin/train.sh`, then `./bin/run.sh 7`. 
 
 ## Interactive learning lab (0.1.1)
 On macOS run `open index.html` from the repository root. The offline lab simulates the same mathematics in JavaScript and can inspect the actual Rust binary model. Run `cargo run --release -- trace` to compare actual Rust training steps. New revision verification pending.
+
+## Optional local AI grading
+Install Ollama and Python 3. Run `ollama pull qwen2.5:7b` and ensure Ollama is running. From the repository root run `python3 learn/server.py`, then open http://127.0.0.1:8765. Select Mastery Challenge and submit a free-form answer. No account or API key is required for local inference. Override the model with `AI_LEARNING_MODEL` if desired. The server binds only to loopback. Direct index.html remains available for offline self-study. AI grades are advisory; integration testing pending.
