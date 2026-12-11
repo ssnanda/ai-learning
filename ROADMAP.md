@@ -71,3 +71,5 @@ These are single-run release-mode measurements, not cross-platform performance c
 
 ## Optional mastery evaluator
 - Local Ollama grading bridge, free-form answers, feedback and adaptive follow-ups implemented. Python standard-library helper is separate from the Rust model. Integration testing and learner mastery pending. No milestone 002 work started.
+
+- Browser speech synthesis narration added for all five instructional sections, with individual lesson playback, pause/resume, stop and speed selection. Browser/background playback verification pending.
