@@ -76,3 +76,6 @@ These are single-run release-mode measurements, not cross-platform performance c
 
 ## Public web edition 0.1.2
 - Dedicated `site/` directory prepared with public lesson navigation, contextual ChatGPT handoff and local browser progress. Public assessment uses external grading; no API keys or backend required. Local edition preserved. Public snapshot synchronization, browser testing and deployment verification pending.
+
+## Full curriculum preview (0.1.3)
+All 36 roadmap milestones have draft theory, illustrative examples, proposed experiments and mastery questions in `site/curriculum.json`, `site/CURRICULUM.md` and `site/curriculum.html`. Future milestones are not implemented or verified; proposed experiments are not working labs. Continue sequential Rust development only after 001 mastery. Public browser testing pending.
