@@ -68,3 +68,6 @@ These are single-run release-mode measurements, not cross-platform performance c
 - Interactive offline lab: `learn/001.html`.
 - Rust trace command and first-gradient-step test added.
 - Original implementation verification retained; new revision and browser interaction verification pending. Learner review pending; do not start 002.
+
+## Optional mastery evaluator
+- Local Ollama grading bridge, free-form answers, feedback and adaptive follow-ups implemented. Python standard-library helper is separate from the Rust model. Integration testing and learner mastery pending. No milestone 002 work started.
