@@ -9,12 +9,11 @@ impl Model {
     fn loss(&self) -> f64 {
         DATA.iter().map(|&(x,y)| (self.predict(x)-y).powi(2)).sum::<f64>() / DATA.len() as f64
     }
-    fn train(&mut self) {
-        for _ in 0..100 {
-            let gradient = DATA.iter().map(|&(x,y)| 2.0*x*(self.predict(x)-y)).sum::<f64>() / DATA.len() as f64;
-            self.weight -= 0.1 * gradient;
-        }
+    fn gradient(&self) -> f64 {
+        DATA.iter().map(|&(x,y)| 2.0*x*(self.predict(x)-y)).sum::<f64>() / DATA.len() as f64
     }
+    fn step(&mut self) { self.weight -= 0.1 * self.gradient(); }
+    fn train(&mut self) { for _ in 0..100 { self.step(); } }
     fn save(&self, path: &str) -> io::Result<()> { fs::write(path, self.weight.to_le_bytes()) }
     fn load(path: &str) -> io::Result<Self> {
         let bytes: [u8;8] = fs::read(path)?.try_into().map_err(|_| io::Error::new(io::ErrorKind::InvalidData,"expected 8 bytes"))?;
@@ -41,13 +40,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             if !x.is_finite() { return Err("input must be finite".into()); }
             println!("{}", Model::load(PATH)?.predict(x));
         }
+        Some("trace") => {
+            let mut model = Model { weight: 0.0 };
+            println!("step | old weight | gradient | new weight | loss");
+            for i in 1..=10 {
+                let old = model.weight;
+                let gradient = model.gradient();
+                model.step();
+                println!("{i} | {old} | {gradient} | {} | {}", model.weight, model.loss());
+            }
+        }
         Some("benchmark") => {
             let model = Model::load(PATH)?;
             let start = Instant::now();
             for i in 0..1_000_000 { black_box(black_box(&model).predict(black_box(i as f64))); }
             println!("1 million predictions: {:?}", start.elapsed());
         }
-        _ => return Err("usage: train | predict NUMBER | benchmark".into()),
+        _ => return Err("usage: train | predict NUMBER | trace | benchmark".into()),
     }
     Ok(())
 }
@@ -62,6 +71,14 @@ mod tests {
         m.train();
         assert!(m.loss() < 1e-12);
         for x in [-7.0, 0.0, 3.5, 100.0] { assert!((m.predict(x)-2.0*x).abs()<1e-9); }
+    }
+    #[test]
+    fn first_gradient_step() {
+        let mut m = Model { weight: 0.0 };
+        assert_eq!(m.gradient(), -10.0);
+        m.step();
+        assert_eq!(m.weight, 1.0);
+        assert_eq!(m.loss(), 2.5);
     }
     #[test]
     fn persistence() {
