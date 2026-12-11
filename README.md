@@ -11,3 +11,6 @@ Install Ollama and Python 3. Run `ollama pull qwen2.5:7b` and ensure Ollama is r
 
 ## Public website (0.1.2)
 Publish the complete `site/` directory with `site/index.html` as entry point. No build command or backend is needed. Preserve relative links. Public lessons include narration, experiments, quiz, self-reported browser progress and a context-aware ChatGPT prompt handoff. ChatGPT opens in a separate tab; prefill is best-effort, with manual copy fallback. Public mastery grading is external, not automatic. Local Ollama remains in the root learning edition. The public directory is a snapshot and must be synchronized when lessons change. Preview locally with `python3 -m http.server 8080 --bind 127.0.0.1 --directory site`. Browser and Sites deployment verification pending.
+
+## Full curriculum preview (0.1.3)
+All 36 roadmap milestones have draft theory, illustrative examples, proposed experiments and mastery questions in `site/curriculum.json`, `site/CURRICULUM.md` and `site/curriculum.html`. Future milestones are not implemented or verified; proposed experiments are not working labs. Continue sequential Rust development only after 001 mastery. Public browser testing pending.
