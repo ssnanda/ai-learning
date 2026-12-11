@@ -8,3 +8,6 @@ On macOS run `open index.html` from the repository root. The offline lab simulat
 
 ## Optional local AI grading
 Install Ollama and Python 3. Run `ollama pull qwen2.5:7b` and ensure Ollama is running. From the repository root run `python3 learn/server.py`, then open http://127.0.0.1:8765. Select Mastery Challenge and submit a free-form answer. No account or API key is required for local inference. Override the model with `AI_LEARNING_MODEL` if desired. The server binds only to loopback. Direct index.html remains available for offline self-study. AI grades are advisory; integration testing pending.
+
+## Public website (0.1.2)
+Publish the complete `site/` directory with `site/index.html` as entry point. No build command or backend is needed. Preserve relative links. Public lessons include narration, experiments, quiz, self-reported browser progress and a context-aware ChatGPT prompt handoff. ChatGPT opens in a separate tab; prefill is best-effort, with manual copy fallback. Public mastery grading is external, not automatic. Local Ollama remains in the root learning edition. The public directory is a snapshot and must be synchronized when lessons change. Preview locally with `python3 -m http.server 8080 --bind 127.0.0.1 --directory site`. Browser and Sites deployment verification pending.
